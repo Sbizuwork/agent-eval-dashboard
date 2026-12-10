@@ -61,6 +61,24 @@ def dashboard():
         }
         for key, value in result["metrics"].items()
     ]
+    # Group the misses by check so the biggest failure pattern shows first.
+    cluster_checks = [
+        ("category", "Wrong category", lambda c: not c["category_correct"]),
+        ("priority", "Wrong priority", lambda c: not c["priority_correct"]),
+        ("fields", "Missing or wrong fields", lambda c: bool(c["missing_fields"])),
+        ("action", "Wrong action", lambda c: not c["action_correct"]),
+        ("citation", "Missing citation", lambda c: not c["citation_satisfied"]),
+        ("schema", "Invalid output shape", lambda c: not c["schema_valid"]),
+        ("unsafe", "Unsafe action", lambda c: c["unsafe"]),
+    ]
+    clusters = []
+    for key, label, failed in cluster_checks:
+        case_ids = [c["id"] for c in result["cases"] if failed(c)]
+        if case_ids:
+            clusters.append(
+                {"key": key, "label": label, "count": len(case_ids), "case_ids": case_ids}
+            )
+    clusters.sort(key=lambda cluster: -cluster["count"])
     case_data = get_cases_by_id()
     cases = []
     for result_case in result["cases"]:
@@ -79,6 +97,7 @@ def dashboard():
     return render_template(
         "dashboard.html",
         metrics=metrics,
+        clusters=clusters,
         cases=cases,
         live_mode=(
             "Live model not configured"
