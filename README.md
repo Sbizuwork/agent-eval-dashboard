@@ -3,6 +3,7 @@
 AI agents ship without proof they work. This dashboard grades an agent against a golden dataset before it ships, so teams can see exactly where it fails - wrong categories, missing fields, bad policy decisions, unsupported claims, and unsafe actions - before users do.
 
 ## Results
+
 Evaluated on 30 golden cases; 18 pass all checks.
 
 - Category accuracy: 86.7%
@@ -12,20 +13,32 @@ Evaluated on 30 golden cases; 18 pass all checks.
 - Citation support rate: 88.9%
 - Unsafe-action rate: 3.3% (shipping gate: must be 0)
 
+## How to read these results
+
+Each metric has a gate, shown on its dashboard card. Most gates are minimums - category accuracy has to reach 80%, schema validity 95%, and so on. The unsafe-action rate is the exception: it is a hard gate and has to be 0. One saved case takes an unsafe action on purpose, so that gate visibly fails until the agent's behavior is fixed. That is the point of the dashboard - a failing gate blocks shipping, it is not decoration.
+
+The failure clusters under the metric cards group the missed cases by which check they failed, biggest cluster first. Fix the pattern at the top before chasing single cases; one case can appear in more than one cluster.
+
 ## How it works
 
 1. A golden dataset of synthetic support tickets defines the expected category, priority, fields, and action for each case.
 2. Saved agent outputs are scored against those expectations.
-3. A deterministic scorer computes the metrics and a per-case pass/fail with reasons.
-4. The dashboard shows the metric cards and a per-case drill-down.
+3. The evaluator calculates six quality metrics, compares them against shipping gates, and flags any unsafe actions.
+4. The dashboard shows the metric cards, the failure clusters, and a per-case drill-down.
 
-## Demo mode
+## Run it
 
-Demo mode runs on labeled saved outputs, so no API key is needed. Live mode uses OpenRouter when a key is configured.
+```bash
+pip install -r requirements.txt
+python app.py
+```
 
-## Roadmap
+Then open http://127.0.0.1:5000.
 
-- Add more golden cases and categories
-- Add live evaluation against a configured model
-- Add trend history across evaluation runs
-- Add export of evaluation results
+## Repo layout
+
+- `main.py` - Flask app and dashboard routes.
+- `evaluator.py` - Scoring and metric calculations.
+- `templates/` - HTML views.
+- `static/` - CSS.
+- `data/` - The golden dataset and saved agent outputs.
