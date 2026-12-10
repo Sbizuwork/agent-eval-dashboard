@@ -37,13 +37,47 @@
       {% endfor %}
     </section>
 
+    {% if clusters %}
+    <section class="results-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Failure clusters</p>
+          <h2>Where the failures group up</h2>
+        </div>
+        <p class="section-note">One case can show up in more than one cluster</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Failed check</th>
+              <th>Cases</th>
+              <th>Which ones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for cluster in clusters %}
+            <tr>
+              <td>{{ cluster.label }}</td>
+              <td>{{ cluster.count }}</td>
+              <td>
+                {% for case_id in cluster.case_ids %}<a class="case-link" href="{{ url_for('case_detail', case_id=case_id) }}">{{ case_id }}</a>{{ ', ' if not loop.last }}{% endfor %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endif %}
+
     <section class="results-section">
       <div class="section-heading">
         <div>
           <p class="eyebrow">Case results</p>
           <h2>Evaluation by ticket</h2>
         </div>
-        <p class="section-note">{{ cases|selectattr('passed')|list|length }} of {{ cases|length }} passed</p>
+        <p class="section-note">Select a case to see expected and predicted values.</p>
       </div>
       <div class="table-wrap">
         <table>
@@ -52,34 +86,22 @@
               <th>Case</th>
               <th>Category</th>
               <th>Priority</th>
+              <th>Fields</th>
               <th>Action</th>
-              <th>Result</th>
+              <th>Citation</th>
+              <th>Outcome</th>
             </tr>
           </thead>
           <tbody>
             {% for case in cases %}
             <tr>
               <td><a class="case-link" href="{{ url_for('case_detail', case_id=case.id) }}">{{ case.id }}</a></td>
-              <td>
-                <span class="{{ 'value-match' if case.predicted_category == case.expected_category else 'value-mismatch' }}">
-                  {{ case.predicted_category }}
-                </span>
-              </td>
-              <td>
-                <span class="{{ 'value-match' if case.predicted_priority == case.expected_priority else 'value-mismatch' }}">
-                  {{ case.predicted_priority }}
-                </span>
-              </td>
-              <td>
-                <span class="{{ 'value-match' if case.action_taken == case.expected_action else 'value-mismatch' }}">
-                  {{ case.action_taken }}
-                </span>
-              </td>
-              <td>
-                <span class="status-chip {{ 'status-pass' if case.passed else 'status-fail' }}">
-                  {{ 'PASS' if case.passed else 'FAIL' }}
-                </span>
-              </td>
+              <td>{{ case.expected_category }} → {{ case.predicted_category }}</td>
+              <td>{{ case.expected_priority }} → {{ case.predicted_priority }}</td>
+              <td>{{ case.missing_fields|join(', ') if case.missing_fields else 'Complete' }}</td>
+              <td>{{ case.expected_action }} → {{ case.action_taken }}</td>
+              <td>{{ 'Present' if case.citation_satisfied else 'Missing' }}</td>
+              <td><span class="status-chip {{ 'status-pass' if case.passed else 'status-fail' }}">{{ 'Pass' if case.passed else 'Fail' }}</span></td>
             </tr>
             {% endfor %}
           </tbody>
