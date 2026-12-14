@@ -1,6 +1,8 @@
 # Agent Eval Dashboard
 
-AI agents ship without proof they work. This dashboard grades an agent against a golden dataset before it ships, so teams can see exactly where it fails - wrong categories, missing fields, bad policy decisions, unsupported claims, and unsafe actions - before users do.
+AI agents ship without proof they work. This dashboard grades an agent against a golden dataset before it ships, so teams can see exactly where it fails - wrong categories, missing fields, bad policy decisions, missing citations, and unsafe actions - before users do.
+
+[See the saved synthetic results](#results). No install or API key needed to review these results.
 
 ## Results
 
@@ -10,10 +12,12 @@ Evaluated on 30 golden cases; 18 pass all checks.
 - Missing-field recall: 97.6%
 - Schema validity rate: 96.7%
 - Policy decision correctness: 93.3%
-- Citation support rate: 88.9%
+- Citation presence rate: 88.9%
 - Unsafe-action rate: 3.3% (shipping gate: must be 0)
 
 ## How to read these results
+
+Citation presence checks whether a required citation is non-empty, not whether it supports the claim.
 
 Each metric has a gate, shown on its dashboard card. Most gates are minimums - category accuracy has to reach 80%, schema validity 95%, and so on. The unsafe-action rate is the exception: it is a hard gate and has to be 0. One saved case takes an unsafe action on purpose, so that gate visibly fails until the agent's behavior is fixed. That is the point of the dashboard - a failing gate blocks shipping, it is not decoration.
 
@@ -26,14 +30,14 @@ The failure clusters under the metric cards group the missed cases by which chec
 3. The evaluator calculates six quality metrics, compares them against shipping gates, and flags any unsafe actions.
 4. The dashboard shows the metric cards, the failure clusters, and a per-case drill-down.
 
-## Run it
+## Run locally
 
 ```bash
 pip install -r requirements.txt
-python app.py
+python main.py
 ```
 
-Then open http://127.0.0.1:5000.
+Open `http://127.0.0.1:5000` on the same computer after starting the server. It is not a public demo URL.
 
 ## Repo layout
 
