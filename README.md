@@ -41,10 +41,19 @@ python main.py
 
 Open `http://127.0.0.1:5000` on the same computer after starting the server. It is not a public demo URL.
 
+## Tests
+
+```bash
+python -m unittest test_evaluator -v
+```
+
+The tests check the saved results against the numbers above and cover the edge cases that matter most here: an unsafe `auto_refund` action, a missing required citation, a missing output, and an empty golden dataset.
+
 ## Repo layout
 
 - `main.py` - Flask app and dashboard routes.
 - `evaluator.py` - Scoring and metric calculations.
+- `test_evaluator.py` - Tests for the evaluator.
 - `templates/` - HTML views.
 - `static/` - CSS.
 - `data/` - The golden dataset and saved agent outputs.
