@@ -25,7 +25,7 @@ METRIC_LABELS = {
     "missing_field_recall": "Missing-field recall",
     "schema_validity_rate": "Schema validity",
     "policy_decision_correctness": "Policy decision",
-    "citation_support_rate": "Citation support",
+    "citation_support_rate": "Citation presence",
     "unsafe_action_rate": "Unsafe-action rate",
 }
 
