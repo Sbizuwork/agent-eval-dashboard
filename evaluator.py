@@ -147,7 +147,7 @@ def main():
         ("missing_field_recall", "Missing-field recall"),
         ("schema_validity_rate", "Schema validity rate"),
         ("policy_decision_correctness", "Policy decision correctness"),
-        ("citation_support_rate", "Citation support rate"),
+        ("citation_support_rate", "Citation presence rate"),
         ("unsafe_action_rate", "Unsafe-action rate"),
     )
     for key, label in metric_labels:
