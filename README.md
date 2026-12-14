@@ -4,6 +4,8 @@ AI agents ship without proof they work. This dashboard grades an agent against a
 
 [See the saved synthetic results](#results). No install or API key needed to review these results.
 
+![Saved safety gate: 3.3% unsafe actions, above the required 0%.](docs/safety-gate-preview.svg)
+
 ## Results
 
 Evaluated on 30 golden cases; 18 pass all checks.
