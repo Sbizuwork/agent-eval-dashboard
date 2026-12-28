@@ -81,6 +81,31 @@ class HandMadeCaseTests(unittest.TestCase):
         self.assertTrue(result["cases"][0]["passed"])
         self.assertEqual(result["metrics"]["citation_support_rate"], 1.0)
 
+    def test_a_wrong_priority_fails_the_case(self):
+        result = evaluate(
+            [make_case()], {"case-1": make_output(predicted_priority="low")}
+        )
+        case = result["cases"][0]
+        self.assertFalse(case["priority_correct"])
+        self.assertFalse(case["passed"])
+
+    def test_a_missing_field_lowers_recall_and_fails_the_case(self):
+        result = evaluate(
+            [make_case()], {"case-1": make_output(extracted_fields={})}
+        )
+        case = result["cases"][0]
+        self.assertEqual(case["missing_fields"], ["account_id"])
+        self.assertFalse(case["passed"])
+        self.assertEqual(result["metrics"]["missing_field_recall"], 0.0)
+
+    def test_an_unknown_action_is_not_schema_valid(self):
+        result = evaluate(
+            [make_case()], {"case-1": make_output(action_taken="delete_everything")}
+        )
+        case = result["cases"][0]
+        self.assertFalse(case["schema_valid"])
+        self.assertFalse(case["passed"])
+
     def test_a_missing_output_is_not_schema_valid(self):
         result = evaluate([make_case()], {})
         case = result["cases"][0]
