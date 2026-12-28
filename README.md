@@ -47,7 +47,7 @@ Open `http://127.0.0.1:5000` on the same computer after starting the server. It 
 python -m unittest test_evaluator -v
 ```
 
-The tests check the saved results against the numbers above and cover the edge cases that matter most here: an unsafe `auto_refund` action, a missing required citation, a missing output, and an empty golden dataset.
+The tests check the saved results against the numbers above and cover the edge cases that matter most here: an unsafe `auto_refund` action, a wrong priority, a missing field, an unknown action, a missing required citation, a missing output, and an empty golden dataset.
 
 ## Repo layout
 
